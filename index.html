@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devocional Diário</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="30" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="70" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .date {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .verse-section {
+            background: linear-gradient(135deg, #f8f9ff, #e8f2ff);
+            border-left: 5px solid #4a90e2;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 0 15px 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .verse-text {
+            font-size: 1.3em;
+            line-height: 1.6;
+            font-style: italic;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .verse-reference {
+            font-weight: bold;
+            color: #4a90e2;
+            font-size: 1.1em;
+            text-align: right;
+        }
+
+        .reflection {
+            margin-bottom: 30px;
+        }
+
+        .reflection h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        .reflection-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #34495e;
+            text-align: justify;
+        }
+
+        .prayer {
+            background: linear-gradient(135deg, #fff7e6, #ffeaa7);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #f39c12;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .prayer h2 {
+            color: #d68910;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+
+        .prayer-text {
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #7d6608;
+            font-style: italic;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn.secondary {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn.secondary:hover {
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                font-family: 'Times New Roman', serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+            }
+            
+            .container {
+                background: white !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                max-width: none !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            
+            .header {
+                background: #f8f9fa !important;
+                color: #2c3e50 !important;
+                border-bottom: 3px solid #4a90e2;
+                page-break-inside: avoid;
+                margin-bottom: 30px;
+            }
+            
+            .header h1 {
+                color: #2c3e50 !important;
+                font-size: 28px !important;
+            }
+            
+            .date {
+                color: #666 !important;
+                font-size: 16px !important;
+            }
+            
+            .content {
+                padding: 0 !important;
+            }
+            
+            .verse-section {
+                background: #f8f9ff !important;
+                border: 2px solid #4a90e2 !important;
+                border-radius: 8px !important;
+                page-break-inside: avoid;
+                margin-bottom: 30px !important;
+            }
+            
+            .verse-text {
+                font-size: 18px !important;
+                font-weight: bold !important;
+                color: #2c3e50 !important;
+                text-align: center !important;
+                margin-bottom: 15px !important;
+            }
+            
+            .verse-reference {
+                color: #4a90e2 !important;
+                font-weight: bold !important;
+                font-size: 14px !important;
+            }
+            
+            .reflection h2 {
+                color: #2c3e50 !important;
+                border-bottom: 2px solid #e74c3c !important;
+                font-size: 20px !important;
+            }
+            
+            .reflection-text {
+                font-size: 14px !important;
+                color: #333 !important;
+                text-align: justify !important;
+                line-height: 1.8 !important;
+            }
+            
+            .prayer {
+                background: #fff7e6 !important;
+                border: 2px solid #f39c12 !important;
+                border-radius: 8px !important;
+                page-break-inside: avoid;
+            }
+            
+            .prayer h2 {
+                color: #d68910 !important;
+                font-size: 18px !important;
+            }
+            
+            .prayer-text {
+                font-size: 14px !important;
+                color: #7d6608 !important;
+                line-height: 1.7 !important;
+            }
+            
+            .controls {
+                display: none !important;
+            }
+            
+            .footer {
+                border-top: 1px solid #ddd !important;
+                color: #666 !important;
+                font-size: 12px !important;
+                text-align: center !important;
+                padding: 20px 0 !important;
+                page-break-inside: avoid;
+            }
+            
+            /* Força quebra de página se necessário */
+            .reflection {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .verse-text {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✝ Devocional Diário</h1>
+            <div class="date" id="currentDate"></div>
+        </div>
+
+        <div class="content">
+            <div class="verse-section">
+                <div class="verse-text" id="verseText">
+                    "Porque eu bem sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz e não de mal, para vos dar o fim que esperais."
+                </div>
+                <div class="verse-reference" id="verseReference">Jeremias 29:11</div>
+            </div>
+
+            <div class="reflection">
+                <h2>📖 Reflexão do Dia</h2>
+                <div class="reflection-text" id="reflectionText">
+                    Deus tem planos maravilhosos para cada um de nós. Mesmo quando não conseguimos enxergar o caminho à frente, Ele já conhece cada passo da nossa jornada. Esta promessa em Jeremias nos lembra que os pensamentos do Senhor são de paz, não de mal. Ele deseja o nosso bem e tem preparado um futuro cheio de esperança.
+
+                    Quantas vezes nos pegamos preocupados com o amanhã? Quantas noites perdemos o sono imaginando cenários negativos? Hoje, Deus nos convida a confiar em Seus planos. Ele é o Deus que transforma situações impossíveis em milagres, que abre caminhos onde não há saída.
+
+                    Descanse no conhecimento de que você não está sozinho em sua caminhada. O Criador do universo tem você em Suas mãos e seus melhores dias ainda estão por vir.
+                </div>
+            </div>
+
+            <div class="prayer">
+                <h2>🙏 Oração</h2>
+                <div class="prayer-text" id="prayerText">
+                    Senhor, obrigado por me lembrar hoje que tens planos de bem para minha vida. Peço perdão pelas vezes que duvidei de Tua bondade e me entreguei à ansiedade. Ajuda-me a confiar plenamente em Ti, sabendo que Teus caminhos são perfeitos.
+
+                    Guia meus passos neste dia, que eu possa refletir Teu amor em cada encontro e decisão. Que minha fé seja maior que meus medos, e que eu possa ser instrumento de Tua paz onde quer que eu vá.
+
+                    Em nome de Jesus, amém.
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn" onclick="gerarNovoDevocional()">🔄 Novo Devocional</button>
+                <button class="btn secondary" onclick="compartilhar()">📤 Compartilhar</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Que a Palavra de Deus ilumine seu caminho hoje e sempre ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Base de dados dos devocionais</script>
+    <script>
+        // Base de dados dos devocionais
+        const devocionais = [
+            {
+                verso: "Mas os que esperam no Senhor renovarão as suas forças; subirão com asas como águias; correrão, e não se cansarão; caminharão, e não se fatigarão.",
+                referencia: "Isaías 40:31",
+                reflexao: "A espera pode ser uma das experiências mais difíceis da vida cristã. Vivemos em um mundo que valoriza a velocidade e os resultados imediatos, mas Deus nos ensina sobre o valor da paciência e da confiança.\n\nQuando esperamos no Senhor, não estamos sendo passivos. Estamos ativamente confiando, buscando Sua face, e permitindo que Ele trabalhe em nós e através de nós. Esta espera ativa resulta em renovação - de forças, de propósito, de esperança.\n\nComo águias que planam nas correntes de ar, quando aprendemos a esperar em Deus, descobrimos uma força que vai além de nós mesmos. Não é sobre nosso próprio esforço, mas sobre permitir que o Espírito Santo nos sustente.",
+                oracao: "Pai celestial, ensina-me o valor da espera em Ti. Quando a ansiedade quiser me dominar, lembra-me de que Teus tempos são perfeitos. Renova minhas forças hoje, para que eu possa viver com a leveza e liberdade de uma águia. Que eu não me canse de fazer o bem, sabendo que em tempo oportuno colherei. Em nome de Jesus, amém."
+            },
+            {
+                verso: "Tudo posso naquele que me fortalece.",
+                referencia: "Filipenses 4:13",
+                reflexao: "Paulo escreveu estas palavras não em um momento de triunfo, mas durante uma das fases mais difíceis de sua vida. Ele havia aprendido a ser forte na fraqueza, rico na pobreza, e cheio na falta.\n\nEste versículo não é uma promessa de que podemos fazer qualquer coisa que desejarmos, mas sim que podemos suportar qualquer coisa que Deus permitir. A força vem de Cristo, não de nós mesmos.\n\nQuando enfrentamos desafios que parecem impossíveis, podemos lembrar que nossa capacidade não está limitada às nossas próprias forças. Cristo em nós é nossa esperança de glória, nossa fonte de poder e nossa garantia de vitória.",
+                oracao: "Senhor Jesus, obrigado por ser minha fonte de força. Quando me sinto fraco e incapaz, lembra-me de que posso todas as coisas em Ti. Que eu não confie em minha própria força, mas sempre busque Teu poder que opera em mim. Usa-me hoje para Tua glória, independentemente das circunstâncias. Amém."
+            },
+            {
+                verso: "E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados por seu decreto.",
+                referencia: "Romanos 8:28",
+                reflexao: "Esta é uma das promessas mais reconfortantes das Escrituras, mas também uma das mais mal compreendidas. Paulo não está dizendo que tudo o que acontece é bom, mas que Deus pode usar todas as coisas para o nosso bem.\n\nDeus é especialista em transformar tragédias em triunfos, dor em propósito, e feridas em sabedoria. Ele tece até mesmo nossas falhas e fracassos no tapete de Seu plano perfeito para nossas vidas.\n\nIsso não minimiza nossa dor ou torna nossos sofrimentos insignificantes. Em vez disso, nos dá esperança de que nada na vida é desperdiçado quando está nas mãos do nosso Pai celestial.",
+                oracao: "Pai, confesso que nem sempre entendo Teus caminhos. Há momentos em que é difícil ver como situações dolorosas podem resultar em bem. Mas escolho confiar em Ti e em Tuas promessas. Ajuda-me a ver com os olhos da fé e a descansar na certeza de que tens um propósito para tudo. Obrigado por transformar todas as coisas para o meu bem. Amém."
+            }
+        ];
+
+        let devocionaisPersonalizados = [];
+        let indiceAtual = 0;
+
+        // Função para formatar a data
+        function formatarData() {
+            const data = new Date();
+            const opcoes = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                timeZone: 'America/Campo_Grande'
+            };
+            return data.toLocaleDateString('pt-BR', opcoes);
+        }
+
+        // Função para gerar novo devocional
+        function gerarNovoDevocional() {
+            // Escolhe um devocional aleatório
+            const indice = Math.floor(Math.random() * devocionais.length);
+            const devocional = devocionais[indice];
+            
+            // Atualiza a interface
+            document.getElementById('verseText').innerText = devocional.verso;
+            document.getElementById('verseReference').innerText = devocional.referencia;
+            document.getElementById('reflectionText').innerText = devocional.reflexao;
+            document.getElementById('prayerText').innerText = devocional.oracao;
+            
+            // Animação suave
+            const container = document.querySelector('.container');
+            container.style.opacity = '0.7';
+            container.style.transform = 'scale(0.98)';
+            
+            setTimeout(() => {
+                container.style.opacity = '1';
+                container.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // Função para compartilhar
+        function compartilhar() {
+            const verso = document.getElementById('verseText').innerText;
+            const referencia = document.getElementById('verseReference').innerText;
+            
+            const texto = `🙏 Devocional de hoje:\n\n"${verso}"\n\n${referencia}\n\nQue Deus abençoe seu dia! ✝️`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Devocional Diário',
+                    text: texto
+                });
+            } else {
+                // Fallback para clipboard
+                navigator.clipboard.writeText(texto).then(() => {
+                    alert('Devocional copiado para a área de transferência!');
+                }).catch(() => {
+                    // Fallback manual
+                    const textarea = document.createElement('textarea');
+                    textarea.value = texto;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    alert('Devocional copiado para a área de transferência!');
+                });
+            }
+        }
+
+        // Função para gerar HTML estático para o dia
+        function gerarHTMLEstatico() {
+            const devocional = devocionais[Math.floor(Math.random() * devocionais.length)];
+            const data = formatarData();
+            
+            const html = `
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devocional - ${data}</title>
+    <!-- CSS do arquivo atual seria incluído aqui -->
+</head>
+<body>
+    <!-- Estrutura HTML com o devocional do dia -->
+    <div class="container">
+        <div class="header">
+            <h1>✝ Devocional Diário</h1>
+            <div class="date">${data}</div>
+        </div>
+        <div class="content">
+            <div class="verse-section">
+                <div class="verse-text">${devocional.verso}</div>
+                <div class="verse-reference">${devocional.referencia}</div>
+            </div>
+            <div class="reflection">
+                <h2>📖 Reflexão do Dia</h2>
+                <div class="reflection-text">${devocional.reflexao}</div>
+            </div>
+            <div class="prayer">
+                <h2>🙏 Oração</h2>
+                <div class="prayer-text">${devocional.oracao}</div>
+            </div>
+        </div>
+        <div class="footer">
+            <p>Que a Palavra de Deus ilumine seu caminho hoje e sempre ❤️</p>
+        </div>
+    </div>
+</body>
+</html>`;
+            return html;
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('currentDate').innerText = formatarData();
+        });
+
+        // Atualiza automaticamente a meia-noite
+        function verificarNovaData() {
+            const agora = new Date();
+            if (agora.getHours() === 0 && agora.getMinutes() === 0) {
+                document.getElementById('currentDate').innerText = formatarData();
+                gerarNovoDevocional();
+            }
+        }
+
+        // Verifica a cada minuto se mudou o dia
+        setInterval(verificarNovaData, 60000);
+    </script>
+</body>
+</html>
